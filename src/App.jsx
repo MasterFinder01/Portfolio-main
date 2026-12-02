@@ -9,7 +9,6 @@ import {
   education,
   certifications,
   videos,
-  designs,
 } from './data.js';
 
 function Nav() {
@@ -121,48 +120,6 @@ function Work() {
       <div className="grid videos">
         {videos.map((v) => (
           <VideoCard key={v.id} video={v} />
-        ))}
-      </div>
-    </section>
-  );
-}
-
-function DesignCard({ design }) {
-  let media;
-  if (design.embedUrl) {
-    media = (
-      <iframe
-        src={design.embedUrl}
-        title={design.title}
-        loading="lazy"
-        allowFullScreen
-      />
-    );
-  } else if (design.image) {
-    media = <img src={design.image} alt={design.title} />;
-  } else {
-    media = <span className="mono muted small">[CANVA DESIGN]</span>;
-  }
-  const title = design.href ? <a href={design.href}>{design.title}</a> : design.title;
-  return (
-    <article>
-      <div className={`thumb design-thumb tone-${design.tone}`}>{media}</div>
-      <h3 className="card-title">{title}</h3>
-      <p className="muted card-meta">{design.meta}</p>
-    </article>
-  );
-}
-
-function Designs() {
-  return (
-    <section id="designs" className="container section">
-      <div className="section-head">
-        <h2>Designs</h2>
-        <span className="mono muted small">MADE IN CANVA</span>
-      </div>
-      <div className="grid designs">
-        {designs.map((d) => (
-          <DesignCard key={d.id} design={d} />
         ))}
       </div>
     </section>
@@ -289,7 +246,6 @@ export default function App() {
         <Hero />
         <Showreel />
         <Work />
-        <Designs />
         <Skills />
         <About />
         <Resume />

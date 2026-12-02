@@ -25,7 +25,7 @@ export const navLinks = [
 
 export const services = [
   {
-    title: 'Cutting & clipping',
+    title: 'Clipping',
     text: 'Trimming project footage down into shorter, tighter clips.',
   },
   {

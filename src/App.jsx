@@ -8,7 +8,7 @@ import {
   experience,
   education,
   certifications,
-  projects,
+  videos,
   designs,
 } from './data.js';
 
@@ -91,21 +91,22 @@ function Showreel() {
   );
 }
 
-function ProjectCard({ project }) {
+function VideoCard({ video }) {
   return (
-    <article>
-      <div className={`thumb tone-${project.tone}`}>
-        {project.thumbnail ? (
-          <img src={project.thumbnail} alt={project.title} />
-        ) : (
-          <span className="mono muted small">[THUMBNAIL 16:9]</span>
-        )}
-        <span className="runtime mono">{project.runtime}</span>
+    <article className="video-card">
+      <div className="tt-frame">
+        <iframe
+          src={`https://www.tiktok.com/embed/v2/${video.id}`}
+          title={video.title || `TikTok video ${video.id}`}
+          loading="lazy"
+          allow="encrypted-media; fullscreen"
+          allowFullScreen
+        />
       </div>
-      <h3 className="card-title">
-        {project.href ? <a href={project.href}>{project.title}</a> : project.title}
-      </h3>
-      <p className="muted card-meta">{project.meta}</p>
+      {video.title && <h3 className="card-title">{video.title}</h3>}
+      <a href={video.url} className="tt-link muted">
+        Watch on TikTok
+      </a>
     </article>
   );
 }
@@ -115,11 +116,11 @@ function Work() {
     <section id="work" className="container section">
       <div className="section-head">
         <h2>Selected work</h2>
-        <span className="mono muted small">ADD YOUR SAMPLES BELOW</span>
+        <span className="mono muted small">ON TIKTOK · @CRANKY_I</span>
       </div>
-      <div className="grid cards">
-        {projects.map((p) => (
-          <ProjectCard key={p.id} project={p} />
+      <div className="grid videos">
+        {videos.map((v) => (
+          <VideoCard key={v.id} video={v} />
         ))}
       </div>
     </section>

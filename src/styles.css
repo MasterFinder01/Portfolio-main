@@ -317,6 +317,27 @@ ul {
   height: 100%;
   border: 0;
 }
+.videos {
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+}
+.tt-frame {
+  max-width: 325px;
+  height: 740px;
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  overflow: hidden;
+}
+.tt-frame iframe {
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+.tt-link {
+  display: inline-block;
+  padding: 10px 0;
+  font-size: 14px;
+}
 .designs {
   grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
 }

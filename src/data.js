@@ -98,12 +98,19 @@ export const designs = Array.from({ length: 3 }, (_, i) => ({
   tone: i,
 }));
 
-// Replace these placeholders with your real samples.
-// Add `thumbnail` (image path) and `href` (video link) to show them.
-export const projects = Array.from({ length: 6 }, (_, i) => ({
-  id: i + 1,
-  title: '[PROJECT TITLE]',
-  meta: '[CLIENT] · [CLIPPING / SUBTITLES / EDIT] · [YEAR]',
-  runtime: '[0:00]',
-  tone: i,
+// TikTok videos shown in the Work section.
+// `id` is the number at the end of the video link.
+// Add a `title: '...'` to a video to show a heading above its "Watch on TikTok" link.
+const videoIds = [
+  '7629226255962967314',
+  '7650019343681490194',
+  '7642199117980110088',
+  '7631448948347129095',
+  '7635231005682552071',
+  '7634027491748842759',
+];
+
+export const videos = videoIds.map((id) => ({
+  id,
+  url: `https://www.tiktok.com/@cranky_i/video/${id}`,
 }));

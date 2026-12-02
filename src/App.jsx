@@ -10,7 +10,6 @@ import {
   certifications,
   videos,
   photo,
-  showreel,
 } from './data.js';
 
 function Nav() {
@@ -42,50 +41,13 @@ function Hero() {
       <h1 className="hero-title">{profile.headline}</h1>
       <p className="hero-intro">{profile.intro}</p>
       <div className="hero-actions">
-        <a href="#showreel" className="btn">
-          Watch showreel
+        <a href="#work" className="btn">
+          See my work
         </a>
         <a href="#contact" className="btn btn-ghost">
           Get in touch
         </a>
       </div>
-    </section>
-  );
-}
-
-function Timeline() {
-  const tracks = [
-    { h: 22, clips: [[3, 'a'], [2, 'b'], [4, 'a'], [1, 'b'], [3, 'a']] },
-    { h: 22, clips: [[1, 'gap'], [4, 'c'], [2, 'c'], [3, 'a'], [2, 'gap']] },
-    { h: 12, clips: [[5, 'd'], [6, 'd'], [3, 'd']] },
-  ];
-  return (
-    <div className="timeline" aria-hidden="true">
-      {tracks.map((t, i) => (
-        <div key={i} className="track" style={{ height: t.h }}>
-          {t.clips.map(([flex, kind], j) => (
-            <div key={j} className={`clip clip-${kind}`} style={{ flex }} />
-          ))}
-        </div>
-      ))}
-    </div>
-  );
-}
-
-function Showreel() {
-  return (
-    <section id="showreel" className="container showreel">
-      <div className="reel-frame">
-        <video
-          src={showreel.src}
-          poster={showreel.poster}
-          controls
-          playsInline
-          preload="metadata"
-          aria-label="Showreel"
-        />
-      </div>
-      <Timeline />
     </section>
   );
 }
@@ -243,10 +205,9 @@ export default function App() {
       <Nav />
       <main>
         <Hero />
-        <Showreel />
+        <About />
         <Work />
         <Skills />
-        <About />
         <Resume />
         <Contact />
       </main>

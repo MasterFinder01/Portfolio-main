@@ -29,10 +29,6 @@ export const services = [
     text: 'Trimming project footage down into shorter, tighter clips.',
   },
   {
-    title: 'Captions & subtitles',
-    text: 'Adding accurate, readable subtitles and captions to videos.',
-  },
-  {
     title: 'Video annotation',
     text: 'Labeling video content, including identifying human activity, for an AI training company.',
   },

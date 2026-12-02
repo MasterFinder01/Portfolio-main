@@ -9,6 +9,7 @@ import {
   education,
   certifications,
   videos,
+  photo,
 } from './data.js';
 
 function Nav() {
@@ -92,20 +93,19 @@ function Showreel() {
 
 function VideoCard({ video }) {
   return (
-    <article className="video-card">
-      <div className="tt-frame">
-        <iframe
-          src={`https://www.tiktok.com/embed/v2/${video.id}`}
-          title={video.title || `TikTok video ${video.id}`}
-          loading="lazy"
-          allow="encrypted-media; fullscreen"
-          allowFullScreen
+    <article>
+      <div className="video-frame">
+        <video
+          src={video.src}
+          poster={video.poster}
+          controls
+          playsInline
+          preload="metadata"
+          aria-label={video.title}
         />
       </div>
-      {video.title && <h3 className="card-title">{video.title}</h3>}
-      <a href={video.url} className="tt-link muted">
-        Watch on TikTok
-      </a>
+      <h3 className="card-title">{video.title}</h3>
+      <p className="muted card-meta">{video.meta}</p>
     </article>
   );
 }
@@ -115,11 +115,11 @@ function Work() {
     <section id="work" className="container section">
       <div className="section-head">
         <h2>Selected work</h2>
-        <span className="mono muted small">ON TIKTOK · @CRANKY_I</span>
+        <span className="mono muted small">PRODUCT VIDEOS</span>
       </div>
       <div className="grid videos">
         {videos.map((v) => (
-          <VideoCard key={v.id} video={v} />
+          <VideoCard key={v.src} video={v} />
         ))}
       </div>
     </section>
@@ -157,7 +157,7 @@ function About() {
     <section id="about" className="container section">
       <div className="about">
         <div className="photo">
-          <span className="mono muted small">[YOUR PHOTO]</span>
+          <img src={photo} alt="Portrait of Mark Gerald Monsanto" />
         </div>
         <div className="about-text">
           <h2>About me</h2>

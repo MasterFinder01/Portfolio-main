@@ -84,19 +84,40 @@ export const certifications = [
   'GDSC ISKOnnovation 2024: Building Start-Ups Workshop (Certificate of Participation)',
 ];
 
-// TikTok videos shown in the Work section.
-// `id` is the number at the end of the video link.
-// Add a `title: '...'` to a video to show a heading above its "Watch on TikTok" link.
-const videoIds = [
-  '7629226255962967314',
-  '7650019343681490194',
-  '7642199117980110088',
-  '7631448948347129095',
-  '7635231005682552071',
-  '7634027491748842759',
-];
+// Files in the public/ folder are served from the site root.
+const asset = (path) => `${import.meta.env.BASE_URL}${path}`;
 
-export const videos = videoIds.map((id) => ({
-  id,
-  url: `https://www.tiktok.com/@cranky_i/video/${id}`,
+export const photo = asset('photo.jpg');
+
+// Videos shown in the Work section. Files live in public/videos/.
+// To add one: drop video-N.mp4 and poster-N.jpg there and add an entry below.
+export const videos = [
+  {
+    title: 'Aesthetic Desk Lamp',
+    meta: 'Product video · 3 light modes',
+  },
+  {
+    title: 'Enigma Foundation Oxidation Test',
+    meta: 'Product video · swatch test, FW02 and FN04',
+  },
+  {
+    title: 'African Bath Sponge',
+    meta: 'Product video · POV hook',
+  },
+  {
+    title: 'Enigma Skintroduction, FN04 Fair',
+    meta: 'Product video · unboxing',
+  },
+  {
+    title: 'Cassiel Pet Immune Booster',
+    meta: 'Product video · POV with a dog',
+  },
+  {
+    title: 'Cassiel Pet Probiotics',
+    meta: 'Product video · close-up demo',
+  },
+].map((v, i) => ({
+  ...v,
+  src: asset(`videos/video-${i + 1}.mp4`),
+  poster: asset(`videos/poster-${i + 1}.jpg`),
 }));

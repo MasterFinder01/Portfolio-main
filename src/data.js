@@ -89,6 +89,12 @@ const asset = (path) => `${import.meta.env.BASE_URL}${path}`;
 
 export const photo = asset('photo.jpg');
 
+// Showreel at the top of the page. File lives in public/videos/.
+export const showreel = {
+  src: asset('videos/showreel.mp4'),
+  poster: asset('videos/showreel-poster.jpg'),
+};
+
 // Videos shown in the Work section. Files live in public/videos/.
 // To add one: drop video-N.mp4 and poster-N.jpg there and add an entry below.
 export const videos = [

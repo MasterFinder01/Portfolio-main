@@ -10,6 +10,7 @@ import {
   certifications,
   videos,
   photo,
+  showreel,
 } from './data.js';
 
 function Nav() {
@@ -75,16 +76,14 @@ function Showreel() {
   return (
     <section id="showreel" className="container showreel">
       <div className="reel-frame">
-        <div className="reel-center">
-          <div className="play">
-            <svg width="32" height="32" viewBox="0 0 24 24" aria-hidden="true">
-              <path d="M8 5v14l11-7z" fill="currentColor" />
-            </svg>
-          </div>
-          <p className="mono muted">[DROP YOUR SHOWREEL EMBED HERE]</p>
-        </div>
-        <span className="mono muted tc tc-left">00:00:00:00</span>
-        <span className="mono muted tc tc-right">[00:00:00] · Showreel</span>
+        <video
+          src={showreel.src}
+          poster={showreel.poster}
+          controls
+          playsInline
+          preload="metadata"
+          aria-label="Showreel"
+        />
       </div>
       <Timeline />
     </section>

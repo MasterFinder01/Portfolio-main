@@ -312,6 +312,17 @@ ul {
   height: 100%;
   object-fit: cover;
 }
+.thumb iframe {
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+.designs {
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+}
+.design-thumb {
+  aspect-ratio: 4 / 5;
+}
 .tone-0 { background: #1e1c24; }
 .tone-1 { background: #1c2220; }
 .tone-2 { background: #241e1c; }

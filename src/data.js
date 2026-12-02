@@ -18,6 +18,7 @@ export const profile = {
 
 export const navLinks = [
   { href: '#work', label: 'Work' },
+  { href: '#designs', label: 'Designs' },
   { href: '#skills', label: 'Skills' },
   { href: '#about', label: 'About' },
   { href: '#resume', label: 'Resume' },
@@ -83,6 +84,19 @@ export const certifications = [
   'CAMPUS DEVCON: Tech Nexus 2024, Empowering Campus Innovators',
   'GDSC ISKOnnovation 2024: Building Start-Ups Workshop (Certificate of Participation)',
 ];
+
+// Canva designs. For each one, use ONE of these:
+//   image:    path to an exported PNG/JPG, e.g. '/designs/poster-1.png'
+//             (put the file in the public/designs folder)
+//   embedUrl: a public Canva view link ending in /view?embed
+//             (in Canva: Share > More > Embed, or Share > Public view link)
+// Optional: href opens the design in Canva when the card is clicked.
+export const designs = Array.from({ length: 3 }, (_, i) => ({
+  id: i + 1,
+  title: '[DESIGN TITLE]',
+  meta: '[POSTER / THUMBNAIL / SOCIAL POST] · Canva',
+  tone: i,
+}));
 
 // Replace these placeholders with your real samples.
 // Add `thumbnail` (image path) and `href` (video link) to show them.
